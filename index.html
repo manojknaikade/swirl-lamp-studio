@@ -203,7 +203,7 @@
                 <span class="hidden sm:inline">2. </span>Ribs<span class="hidden sm:inline"> &amp; Size</span>
             </button>
             <button onclick="switchTab('print')" id="tab-btn-print" class="tab-btn flex-1 py-2.5 px-2 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 transition-all">
-                <span class="hidden sm:inline">3. Socket &amp; </span>Print
+                <span class="hidden sm:inline">3. Mount &amp; </span>Print
             </button>
             <button onclick="switchTab('light')" id="tab-btn-light" class="tab-btn flex-1 py-2.5 px-2 text-xs font-semibold rounded-t-xl border-b-2 border-transparent text-zinc-400 hover:text-zinc-200 transition-all">
                 <span class="hidden sm:inline">4. </span>Color<span class="hidden sm:inline"> &amp; Glow</span>
@@ -294,24 +294,24 @@
                     <div class="pt-2 border-t border-zinc-800/80 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="text-xs text-zinc-300 font-medium">Top Opening Rim Style</label>
-                            <span id="badge-rim-style" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-medium">Wavy Petal</span>
+                            <span id="badge-rim-style" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-medium">Flat Level Top</span>
                         </div>
                         <div class="grid grid-cols-2 gap-1.5 bg-zinc-950/70 p-1 rounded-xl border border-zinc-800">
-                            <button type="button" onclick="setTopRimStyle('flat')" id="btn-rim-flat" class="py-1.5 px-2.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="setTopRimStyle('flat')" id="btn-rim-flat" class="py-1.5 px-2.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-all flex items-center justify-center gap-1.5">
                                 <span>📏</span> Flat Top (Same Height)
                             </button>
-                            <button type="button" onclick="setTopRimStyle('wavy')" id="btn-rim-wavy" class="py-1.5 px-2.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-all flex items-center justify-center gap-1.5">
+                            <button type="button" onclick="setTopRimStyle('wavy')" id="btn-rim-wavy" class="py-1.5 px-2.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
                                 <span>〰️</span> Wavy Organic Rim
                             </button>
                         </div>
 
                         <!-- Top Rim Wave / Crown Undulation Slider -->
-                        <div id="top-wave-slider-group" class="transition-opacity duration-200">
+                        <div id="top-wave-slider-group" class="transition-opacity duration-200 opacity-40 pointer-events-none">
                             <div class="flex justify-between text-xs mb-1">
                                 <label class="text-zinc-300 font-medium">Top Wave Amplitude</label>
-                                <span id="val-topWave" class="text-rose-400 font-mono">6 mm</span>
+                                <span id="val-topWave" class="text-rose-400 font-mono">0 mm (Flat)</span>
                             </div>
-                            <input type="range" id="ctrl-topWave" min="0" max="18" step="0.5" value="6" oninput="updateParam()">
+                            <input type="range" id="ctrl-topWave" min="0" max="18" step="0.5" value="0" oninput="updateParam()">
                             <p id="top-rim-helper" class="text-[11px] text-zinc-500 mt-1">Flat top rim makes the entire top opening completely level at the target height.</p>
                         </div>
                     </div>
@@ -387,6 +387,37 @@
 
             <!-- TAB 3: SOCKET, WALL & 3D PRINTING -->
             <div id="tab-print" class="tab-content hidden space-y-5">
+                <!-- Lamp Mount Style (Table vs. Ceiling Pendant) -->
+                <div class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-3.5 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Lamp Mount Style</span>
+                        <span id="badge-mount-style" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-medium">Table Lamp</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 bg-zinc-950/70 p-1 rounded-xl border border-zinc-800">
+                        <button type="button" onclick="setMountStyle('table')" id="btn-mount-table" class="py-1.5 px-2.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-all flex items-center justify-center gap-1.5">
+                            <span>🛋️</span> Table Lamp
+                        </button>
+                        <button type="button" onclick="setMountStyle('ceiling')" id="btn-mount-ceiling" class="py-1.5 px-2.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                            <span>🪔</span> Ceiling Pendant
+                        </button>
+                    </div>
+
+                    <div id="pendant-controls" class="hidden space-y-3.5">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <label class="text-zinc-300 font-medium">Cord Drop (Ceiling → Shade)</label>
+                                <span id="val-cordDrop" class="text-rose-400 font-mono">160 mm</span>
+                            </div>
+                            <input type="range" id="ctrl-cordDrop" min="40" max="700" step="10" value="160" oninput="updateParam()">
+                        </div>
+                        <p class="text-[11px] text-zinc-500 leading-relaxed">
+                            The shade hangs upside down: the fitter ring sits at the top and the opening faces the table.
+                            Print it the usual way (fitter side on the bed), then flip it to hang. Pair it with a pendant cord set
+                            such as the 28 mm IKEA Hemma or a 35 mm / 41 mm pendant fitter.
+                        </p>
+                    </div>
+                </div>
+
                 <div class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-3.5 space-y-3.5">
                     <span class="text-xs font-semibold uppercase tracking-wider text-rose-400 block">3D Slicer & Wall Mode</span>
 
@@ -434,7 +465,7 @@
                 </div>
 
                 <!-- Base Stand Parameters -->
-                <div class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-3.5 space-y-3.5">
+                <div id="base-card" class="bg-zinc-900/70 border border-zinc-800/80 rounded-2xl p-3.5 space-y-3.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold uppercase tracking-wider text-rose-400">Ribbed Cylinder Base</span>
                         <label class="inline-flex items-center cursor-pointer">
@@ -520,7 +551,7 @@
             </button>
 
             <div class="flex gap-2">
-                <button onclick="exportSTL('base')" title="Export Ribbed Base (.STL)" class="md:flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1.5 transition">
+                <button onclick="exportSTL('base')" id="btn-export-base" title="Export Ribbed Base (.STL)" class="md:flex-1 py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium flex items-center justify-center gap-1.5 transition">
                     <span>⬇️</span><span class="sm:hidden">Base</span><span class="hidden sm:inline">Export Ribbed Base (.STL)</span>
                 </button>
                 <button onclick="copyShareConfig()" id="btn-copy-config" aria-label="Copy Recipe" class="h-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition" title="Copy Parameters JSON">
@@ -549,8 +580,8 @@
             lobeSharpness: 0.35,    // 0 = pure sine, 1 = creased fold
             bellyBulge: 42.0,       // mm
             bellyHeight: 45,        // % of height
-            flatTopRim: false,      // true = level flat top opening (same height), false = wavy organic rim
-            topWave: 6.0,           // mm undulation at top rim
+            flatTopRim: true,       // true = level flat top opening (same height), false = wavy organic rim
+            topWave: 0.0,           // mm undulation at top rim (0 while flat)
             lastWavyAmp: 6.0,       // remembers amplitude when toggling flat vs wavy
 
             // Micro Ribs & Size
@@ -569,6 +600,10 @@
             showBase: true,
             baseHeight: 52,         // mm
 
+            // Mounting
+            mountStyle: 'table',    // 'table' (ribbed base stand) or 'ceiling' (hanging pendant)
+            cordDrop: 160,          // mm of cord between ceiling canopy and the top of the hanging shade
+
             // Visuals & Resolution
             filamentColor: '#ff6b8b',
             coreGlowColor: '#ffaa55',
@@ -581,7 +616,7 @@
         const PRESETS = {
             reference: {
                 lobes: 4, lobeDepth: 26, twist: 210, asymmetry: 45, lobeSharpness: 0.35,
-                bellyBulge: 42, bellyHeight: 45, flatTopRim: false, topWave: 6,
+                bellyBulge: 42, bellyHeight: 45, flatTopRim: true, topWave: 0,
                 ribCount: 88, ribDepth: 1.8, ribSharpness: 0.40,
                 height: 165, bottomDia: 84, topDia: 68, baseHeight: 52,
                 filamentColor: '#ff6b8b', coreGlowColor: '#ffaa55'
@@ -621,6 +656,8 @@
         // ============================================================================
         let scene, camera, renderer, controls;
         let shadeMesh, baseMesh, cordMesh, floorGlowMesh;
+        let shadeGroup, pendantGroup, pendantParts = {}, pendantLayout = null;
+        const PENDANT_CLEARANCE = 90;   // mm between the hanging shade's lowest point and the table below
         let shadeMaterial, baseMaterial, overhangMaterial;
 
         // Custom GLSL Shader that reproduces the exact translucent ribbed glow + inner warm bulb
@@ -836,6 +873,11 @@
             // White braided power cord along the table like the reference image
             createPowerCord();
 
+            // Shade lives in its own group so it can be flipped upside down for the ceiling pendant
+            shadeGroup = new THREE.Group();
+            scene.add(shadeGroup);
+            createPendantHardware();
+
             // Build Initial Lamp Geometry
             rebuildAllGeometry();
 
@@ -857,6 +899,71 @@
             cordMesh.castShadow = true;
             cordMesh.receiveShadow = true;
             scene.add(cordMesh);
+        }
+
+        // Ceiling pendant hardware: ceiling plane, canopy cup, hanging cord and bulb socket
+        function createPendantHardware() {
+            pendantGroup = new THREE.Group();
+            pendantGroup.visible = false;
+            scene.add(pendantGroup);
+
+            const fittingMat = new THREE.MeshStandardMaterial({ color: 0xf1efec, roughness: 0.55, metalness: 0.05 });
+
+            // Ceiling plane facing downwards (invisible from above, so it never blocks the orbit view)
+            const ceiling = new THREE.Mesh(
+                new THREE.PlaneGeometry(2000, 2000),
+                new THREE.MeshStandardMaterial({ color: 0x2e2c30, roughness: 0.9, metalness: 0.0 })
+            );
+            ceiling.rotation.x = Math.PI / 2;
+            pendantGroup.add(ceiling);
+
+            const canopy = new THREE.Mesh(new THREE.CylinderGeometry(42, 50, 22, 64), fittingMat);
+            canopy.castShadow = true;
+            pendantGroup.add(canopy);
+
+            // Unit-height cylinders, scaled to length in updatePendantHardware()
+            const cord = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 1, 16), fittingMat);
+            cord.castShadow = true;
+            pendantGroup.add(cord);
+
+            const socket = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 48), fittingMat);
+            socket.castShadow = true;
+            pendantGroup.add(socket);
+
+            const collar = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 4, 48), fittingMat);
+            pendantGroup.add(collar);
+
+            pendantParts = { ceiling, canopy, cord, socket, collar };
+        }
+
+        function updatePendantHardware(fitterY) {
+            const ceilingY = fitterY + state.cordDrop;
+            const { ceiling, canopy, cord, socket, collar } = pendantParts;
+
+            ceiling.position.y = ceilingY;
+            canopy.position.y = ceilingY - 11;
+
+            // Socket body passes through the fitter hole and hangs down inside the shade
+            const hasHole = state.socketType !== '0' && state.socketType !== 'open';
+            const socketR = hasHole ? Math.max(8, state.socketDia * 0.5 - 0.6) : 14;
+            const socketTop = fitterY + 14;
+            const socketBottom = fitterY - 48;
+            socket.scale.set(socketR, socketTop - socketBottom, socketR);
+            socket.position.y = (socketTop + socketBottom) / 2;
+
+            // Threaded ring clamping the shade's fitter plate from the outside
+            collar.visible = hasHole;
+            collar.scale.set(socketR + 7, 1, socketR + 7);
+            collar.position.y = fitterY + 2;
+
+            const cordTop = ceilingY - 22;
+            const cordLen = Math.max(1, cordTop - socketTop);
+            cord.scale.set(1, cordLen, 1);
+            cord.position.y = socketTop + cordLen / 2;
+        }
+
+        function getShadeBaseY() {
+            return (state.mountStyle === 'table' && state.showBase) ? state.baseHeight : 0;
         }
 
         // ============================================================================
@@ -933,8 +1040,7 @@
             // 4. Top Rim Height Calculation (Flat Same-Height vs. Organic Wavy Petal Rim)
             const effectiveWaveAmp = state.flatTopRim ? 0.0 : state.topWave;
             const rimWave = effectiveWaveAmp * Math.pow(v, 2.6) * Math.sin(lobeAngle + 0.4);
-            const baseOffsetY = state.showBase ? state.baseHeight : 0;
-            const finalY = baseOffsetY + v * H + rimWave;
+            const finalY = getShadeBaseY() + v * H + rimWave;
 
             return {
                 x: finalR * Math.cos(theta),
@@ -997,7 +1103,7 @@
                 }
             }
 
-            const baseY = state.showBase ? state.baseHeight : 0;
+            const baseY = getShadeBaseY();
             const holeRadius = state.socketType === 'open'
                 ? (state.bottomDia * 0.5)
                 : (state.socketType === '0' ? 0 : state.socketDia * 0.5);
@@ -1219,8 +1325,9 @@
         // SCENE REBUILD & TELEMETRY UPDATES
         // ============================================================================
         function rebuildAllGeometry() {
+            const prevSpin = shadeMesh ? shadeMesh.rotation.y : 0;
             if (shadeMesh) {
-                scene.remove(shadeMesh);
+                shadeGroup.remove(shadeMesh);
                 shadeMesh.geometry.dispose();
             }
             if (baseMesh) {
@@ -1232,22 +1339,42 @@
             shadeMesh = new THREE.Mesh(shadeGeo, shadeMaterial);
             shadeMesh.castShadow = true;
             shadeMesh.receiveShadow = true;
-            scene.add(shadeMesh);
+            shadeMesh.rotation.y = prevSpin;
+            shadeGroup.add(shadeMesh);
 
+            const isCeiling = state.mountStyle === 'ceiling';
             const baseGeo = buildBaseBufferGeometry();
             baseMesh = new THREE.Mesh(baseGeo, baseMaterial);
-            baseMesh.visible = state.showBase;
+            baseMesh.visible = state.showBase && !isCeiling;
+            baseMesh.rotation.y = prevSpin;
             baseMesh.castShadow = true;
             baseMesh.receiveShadow = true;
             scene.add(baseMesh);
 
             if (cordMesh) {
-                cordMesh.visible = state.showBase;
+                cordMesh.visible = state.showBase && !isCeiling;
             }
 
-            // Update bulb position to sit inside the lower-middle belly of the shade
-            const baseOffsetY = state.showBase ? state.baseHeight : 0;
-            const bulbY = baseOffsetY + state.height * 0.42;
+            let bulbY;
+            shadeGeo.computeBoundingBox();
+            if (isCeiling) {
+                // Flip the shade upside down: fitter ring at the top, opening facing the table.
+                // Local top rim (max y) becomes the lowest point, hovering PENDANT_CLEARANCE above the floor.
+                const rimY = shadeGeo.boundingBox.max.y;
+                const fitterY = PENDANT_CLEARANCE + rimY;
+                shadeGroup.rotation.set(Math.PI, 0, 0);
+                shadeGroup.position.set(0, fitterY, 0);
+                bulbY = fitterY - state.height * 0.42;
+                updatePendantHardware(fitterY);
+                pendantLayout = { bottomY: PENDANT_CLEARANCE, fitterY, ceilingY: fitterY + state.cordDrop };
+            } else {
+                shadeGroup.rotation.set(0, 0, 0);
+                shadeGroup.position.set(0, 0, 0);
+                // Update bulb position to sit inside the lower-middle belly of the shade
+                bulbY = getShadeBaseY() + state.height * 0.42;
+                pendantLayout = null;
+            }
+            pendantGroup.visible = isCeiling;
             shadeMaterial.uniforms.uBulbPos.value.set(0, bulbY, 0);
             if (window.bulbLight) {
                 window.bulbLight.position.set(0, bulbY, 0);
@@ -1354,6 +1481,7 @@
             state.socketDia = parseFloat(document.getElementById('ctrl-socketDia').value);
             state.showBase = document.getElementById('ctrl-showBase').checked;
             state.baseHeight = parseFloat(document.getElementById('ctrl-baseHeight').value);
+            state.cordDrop = parseFloat(document.getElementById('ctrl-cordDrop').value);
             state.resolution = document.getElementById('ctrl-resolution').value;
 
             syncTopRimUI();
@@ -1381,6 +1509,7 @@
             document.getElementById('val-wallThickness').textContent = `${state.wallThickness.toFixed(1)} mm`;
             document.getElementById('val-socketDia').textContent = `${state.socketDia} mm`;
             document.getElementById('val-baseHeight').textContent = `${state.baseHeight} mm`;
+            document.getElementById('val-cordDrop').textContent = `${state.cordDrop} mm`;
             document.getElementById('val-resolution').textContent = state.resolution.toUpperCase();
         }
 
@@ -1401,6 +1530,7 @@
             document.getElementById('ctrl-bottomDia').value = state.bottomDia;
             document.getElementById('ctrl-topDia').value = state.topDia;
             document.getElementById('ctrl-baseHeight').value = state.baseHeight;
+            document.getElementById('ctrl-cordDrop').value = state.cordDrop;
             document.getElementById('ctrl-filamentColor').value = state.filamentColor;
 
             syncTopRimUI();
@@ -1488,6 +1618,28 @@
             });
         }
 
+        function setMountStyle(style) {
+            state.mountStyle = style;
+            syncMountUI();
+            rebuildAllGeometry();
+            // Pendants look best from slightly below, so allow orbiting a bit under the horizon
+            controls.maxPolarAngle = style === 'ceiling' ? Math.PI / 2 + 0.35 : Math.PI / 2 + 0.15;
+            resetCamera();
+            showToast(style === 'ceiling' ? 'Ceiling pendant mode: shade hangs from the cord' : 'Table lamp mode: shade sits on the ribbed base');
+        }
+
+        function syncMountUI() {
+            const isCeiling = state.mountStyle === 'ceiling';
+            const activeCls = 'py-1.5 px-2.5 rounded-lg text-xs font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40 transition-all flex items-center justify-center gap-1.5';
+            const idleCls = 'py-1.5 px-2.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white transition-all flex items-center justify-center gap-1.5';
+            document.getElementById('btn-mount-table').className = isCeiling ? idleCls : activeCls;
+            document.getElementById('btn-mount-ceiling').className = isCeiling ? activeCls : idleCls;
+            document.getElementById('badge-mount-style').textContent = isCeiling ? 'Ceiling Pendant' : 'Table Lamp';
+            document.getElementById('pendant-controls').classList.toggle('hidden', !isCeiling);
+            document.getElementById('base-card').classList.toggle('hidden', isCeiling);
+            document.getElementById('btn-export-base').classList.toggle('hidden', isCeiling);
+        }
+
         function setPrintMode(mode) {
             state.printMode = mode;
             const vaseBtn = document.getElementById('btn-mode-vase');
@@ -1544,6 +1696,20 @@
         function getCameraFraming() {
             const container = document.getElementById('viewport-container');
             const aspect = container.clientWidth / Math.max(1, container.clientHeight);
+            if (state.mountStyle === 'ceiling' && pendantLayout) {
+                // Frame the hanging shade plus as much of the cord / canopy as fits without shrinking the shade too far
+                const shadeSpan = pendantLayout.fitterY - pendantLayout.bottomY;
+                // Phones have overlays top and bottom, so keep the shade itself larger and centred there
+                const narrow = container.clientWidth < 768;
+                const top = Math.min(pendantLayout.ceilingY + 15, pendantLayout.bottomY + shadeSpan * (narrow ? 1.7 : 2.3));
+                const bottom = pendantLayout.bottomY - (narrow ? 70 : 30);
+                const ty = (top + bottom) / 2;
+                const halfFov = ((camera ? camera.fov : 38) * 0.5) * Math.PI / 180;
+                let dist = ((top - bottom) / 2) / Math.tan(halfFov) * 1.15;
+                dist *= Math.max(1, Math.min(1.6, 1.15 / aspect));
+                dist = Math.min(880, Math.max(320, dist));
+                return { pos: [0, ty - 0.12 * dist, dist], target: [0, ty, 0] };
+            }
             // Pull back on narrow/portrait viewports so the whole lamp stays in frame
             const dist = 430 * Math.max(1, Math.min(1.6, 1.15 / aspect)) * (container.clientWidth < 768 ? 1.35 : 1);
             const ty = container.clientWidth < 768 ? 145 : 105;
@@ -1681,6 +1847,8 @@
         }
 
         window.onload = function () {
+            syncInputsFromState();
+            syncMountUI();
             initThree();
         };
     </script>
